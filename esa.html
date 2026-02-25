@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu pedido de desculpas mais fofo 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fbe9f0 0%, #ffd9e8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* nuvens e corações flutuantes (fofura extra) */
+        .floating-cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 999px;
+            box-shadow: 0 10px 25px rgba(255, 150, 180, 0.2);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .cloud1 { width: 200px; height: 70px; top: 5%; left: -30px; }
+        .cloud2 { width: 280px; height: 90px; bottom: 8%; right: -20px; }
+        .cloud3 { width: 150px; height: 50px; top: 20%; right: 10%; }
+
+        .heart-float {
+            position: absolute;
+            color: rgba(255, 120, 160, 0.25);
+            font-size: 2rem;
+            user-select: none;
+            z-index: 0;
+            animation: float 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        /* cartão principal */
+        .card {
+            background: rgba(255, 250, 245, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 60px 60px 60px 60px;
+            box-shadow: 0 30px 50px rgba(245, 150, 180, 0.25),
+                        0 10px 25px rgba(0, 0, 0, 0.05),
+                        inset 0 -4px 0 rgba(255, 200, 220, 0.6);
+            max-width: 700px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            border: 3px solid #ffffffb0;
+            position: relative;
+            z-index: 20;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* orelhinhas de ursinho (opcional fofura) */
+        .card::before,
+        .card::after {
+            content: "🧸";
+            position: absolute;
+            top: -30px;
+            font-size: 3rem;
+            filter: drop-shadow(0 6px 3px rgba(255, 190, 200, 0.5));
+            z-index: 15;
+        }
+
+        .card::before {
+            left: 15px;
+            transform: rotate(-15deg);
+        }
+
+        .card::after {
+            right: 15px;
+            transform: rotate(15deg) scaleX(-1);
+        }
+
+        h1 {
+            font-size: 2.7rem;
+            font-weight: 600;
+            color: #b15466;
+            text-align: center;
+            letter-spacing: -0.5px;
+            text-shadow: 3px 3px 0 #ffd9e2;
+            margin-top: 0.3rem;
+            margin-bottom: 0.2rem;
+            word-break: break-word;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #d66b81;
+            background: #ffeef2d0;
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 100px;
+            margin: 0 auto 1.2rem;
+            backdrop-filter: blur(4px);
+            border: 2px dotted #ffb5c6;
+            font-weight: 500;
+            box-shadow: 0 4px 8px #ffd9e2;
+        }
+
+        .bear-gif {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0 20px;
+            filter: drop-shadow(0 8px 10px #ffb8cf);
+        }
+
+        .bear-gif span {
+            font-size: 5rem;
+            line-height: 1;
+            animation: wobble 2.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(8deg); }
+            75% { transform: rotate(-6deg); }
+        }
+
+        .mensagem {
+            background: #ffffffde;
+            border-radius: 50px 50px 50px 20px;
+            padding: 2rem 2rem 1.8rem;
+            margin: 1.8rem 0 1.2rem;
+            border: 3px solid white;
+            box-shadow: inset 0 0 0 3px #ffbcc9, 0 15px 20px #ffc1d1;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #4d3b3f;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .mensagem p {
+            margin-bottom: 1rem;
+        }
+
+        .mensagem p:last-child {
+            margin-bottom: 0;
+        }
+
+        .mensagem .big-heart {
+            font-size: 3rem;
+            line-height: 1;
+            display: inline-block;
+            vertical-align: middle;
+            filter: drop-shadow(0 4px 6px #ff8da1);
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .checklist-fofura {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .item-fofo {
+            background: #ffdee6;
+            border-radius: 100px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #9f5364;
+            box-shadow: 0 5px 0 #e0a7b4;
+            border: 2px solid white;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item-fofo input[type="checkbox"] {
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            border: 3px solid #ff98af;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+
+        .item-fofo input[type="checkbox"]:checked {
+            background: #ffb1c2;
+            border-color: #fc7a9b;
+            position: relative;
+        }
+
+        .item-fofo input[type="checkbox"]:checked::after {
+            content: "❤️";
+            font-size: 16px;
+            position: relative;
+            top: -2px;
+            left: 1px;
+        }
+
+        .item-fofo label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* botão super abraço */
+        .super-hug {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 0.8rem;
+        }
+
+        .hug-button {
+            background: #ffb3c6;
+            border: 5px solid #ffffff;
+            padding: 1.3rem 3rem;
+            border-radius: 200px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #5d3a44;
+            box-shadow: 0 10px 0 #b16d7f, 0 15px 30px #feadc6;
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .hug-button:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #b16d7f, 0 10px 25px #f89ebc;
+        }
+
+        .hint {
+            text-align: center;
+            color: #bc6f82;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+            background: #fff0f3c0;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px dashed #ffbcc9;
+        }
+
+        .hint span {
+            font-size: 1.3rem;
+            margin-right: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #d991a3;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* responsividade */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .mensagem { font-size: 1.1rem; padding: 1.5rem; }
+            .hug-button { font-size: 1.6rem; padding: 1rem 1.8rem; }
+            .card::before, .card::after { font-size: 2.2rem; top: -25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- coisinhas flutuantes fofas -->
+    <div class="floating-cloud cloud1"></div>
+    <div class="floating-cloud cloud2"></div>
+    <div class="floating-cloud cloud3"></div>
+
+    <div class="heart-float" style="top: 15%; left: 7%;">🌸</div>
+    <div class="heart-float" style="bottom: 12%; left: 15%;">🧁</div>
+    <div class="heart-float" style="top: 30%; right: 8%;">🐻‍❄️</div>
+    <div class="heart-float" style="bottom: 20%; right: 18%;">💖</div>
+    <div class="heart-float" style="top: 70%; left: 20%;">✨</div>
+    <div class="heart-float" style="top: 10%; right: 25%;">🍰</div>
+
+    <!-- cartão principal -->
+    <main class="card">
+        <h1>Me desculpa? 🥺</h1>
+        <div style="text-align: center;">
+            <span class="subtitle">pro meu amor / amigo fofo</span>
+        </div>
+
+        <!-- ursinho animado -->
+        <div class="bear-gif">
+            <span>🧸</span>
+            <span style="animation-delay: 0.2s;">🍯</span>
+            <span style="animation-delay: 0.5s;">🐻</span>
+        </div>
+
+        <!-- mensagem de desculpa personalizável -->
+        <div class="mensagem">
+            <p>
+                <span class="big-heart">💗</span>  Oi, coração…  <span class="big-heart">💗</span>
+            </p>
+            <p>
+                Eu fiz bagunça, errei e te deixou chateado(a). Mas meu coração está pequenininho sem você. <br>
+                🥺 Me desculpa por isso?  Prometo que vou fazer de tudo pra ver teu sorriso de novo.
+            </p>
+            <p>
+                <strong>Você é a pessoa mais especial que eu tenho, e eu odeio te ver triste.</strong>  
+            </p>
+            <p>
+                <span style="font-size: 2rem; line-height: 1;">🍯🐝</span> <br>
+                (até o ursinho MeL ganha mais mel do que eu mereço se você não me perdoar)
+            </p>
+        </div>
+
+        <!-- checklist super fofa de perdão (totalmente opcional, mas interativa) -->
+        <div class="checklist-fofura">
+            <div class="item-fofo">
+                <input type="checkbox" id="item1">
+                <label for="item1">Já perdoei 🥰</label>
+            </div>
+            <div class="item-fofo">
+                <input type="checkbox" id="item2">
+                <label for="item2">Quero um abraço 🫂</label>
+            </div>
+            <div class="item-fofo">
+                <input type="checkbox" id="item3">
+                <label for="item3">Bora comer doce 🍭</label>
+            </div>
+            <div class="item-fofo">
+                <input type="checkbox" id="item4">
+                <label for="item4">Aceito desculpas 💞</label>
+            </div>
+        </div>
+
+        <!-- botão do perdão (com ação fofa) -->
+        <div class="super-hug">
+            <button class="hug-button" id="perdaoBtn">
+                <span>🧸</span> CLICA AQUI <span>🧸</span>
+            </button>
+        </div>
+        <div class="hint">
+            <span>☁️</span> clica pro abraço virtual e perdão instantâneo <span>☁️</span>
+        </div>
+
+        <!-- rodapé com gatinho / fofura extra -->
+        <footer>
+            <span>🐾</span> seu pedido de desculpas mais fofo <span>🐾</span>
+        </footer>
+    </main>
+
+    <script>
+        (function() {
+            const botao = document.getElementById('perdaoBtn');
+            
+            // Mensagens fofas que aparecem após o clique
+            const mensagensFofas = [
+                "🥺 JÁ TÁ PERDOADO! VEM CA QUE O ABRAÇO É QUENTINHO 🤗",
+                "💖 PERDOADO! Mas agora tem que tomar chá comigo 💖",
+                "✨ EU TE PERDOO! Mas só se fizer cosquinha 🥰",
+                "🌸 TUDO BEM, MEU BEM! Bora ver um filme de urso? 🌸",
+                "🍯 MELHOROU! O ursinho agradece o perdão! 🐻",
+                "💌 TÁ PERDOADO! Mas amanhã tem que me mandar bom dia 💌"
+            ];
+
+            // Frases extras para segunda mensagem (variação)
+            const segundaFrase = [
+                "🤗 Abraço apertado de urso!",
+                "🍪 Peguei um biscoito pra gente comemorar",
+                "💕 agora somos ainda mais amigos",
+                "🐶 o cachorrinho também perdoou",
+                "☁️ levei um tempinho mas te perdoei sim"
+            ];
+
+            function mostrarMensagemPerdao() {
+                // escolhe uma mensagem principal e outra extra
+                const principal = mensagensFofas[Math.floor(Math.random() * mensagensFofas.length)];
+                const extra = segundaFrase[Math.floor(Math.random() * segundaFrase.length)];
+
+                // Cria um elemento flutuante lindo
+                const balao = document.createElement('div');
+                balao.innerText = principal + '  ' + extra;
+                balao.style.position = 'fixed';
+                balao.style.bottom = '30px';
+                balao.style.left = '50%';
+                balao.style.transform = 'translateX(-50%)';
+                balao.style.backgroundColor = '#ffdde8';
+                balao.style.color = '#772e42';
+                balao.style.fontSize = '1.5rem';
+                balao.style.fontWeight = '600';
+                balao.style.padding = '1.3rem 2.5rem';
+                balao.style.borderRadius = '80px';
+                balao.style.boxShadow = '0 15px 0 #d48b9f, 0 25px 30px #ffb3c6';
+                balao.style.border = '5px solid white';
+                balao.style.zIndex = '9999';
+                balao.style.textAlign = 'center';
+                balao.style.backdropFilter = 'blur(10px)';
+                balao.style.animation = 'subir 0.6s ease-out';
+                balao.style.whiteSpace = 'nowrap';
+                balao.style.maxWidth = '90vw';
+                balao.style.whiteSpace = 'normal';
+                balao.style.wordBreak = 'break-word';
+
+                // animação de subir (keyframe adicionada via style)
+                const styleSheet = document.createElement("style");
+                styleSheet.innerText = `
+                    @keyframes subir {
+                        0% { bottom: -100px; opacity: 0; }
+                        80% { bottom: 40px; opacity: 1; }
+                        100% { bottom: 30px; opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(styleSheet);
+
+                // Remove após 4 segundos
+                document.body.appendChild(balao);
+                setTimeout(() => {
+                    if (balao.parentNode) {
+                        balao.style.transition = 'opacity 0.5s';
+                        balao.style.opacity = '0';
+                        setTimeout(() => {
+                            if (balao.parentNode) balao.remove();
+                        }, 500);
+                    }
+                }, 3800);
+            }
+
+            // Evento de clique no botão
+            botao.addEventListener('click', mostrarMensagemPerdao);
+
+            // checkboxes fofas: mostra um alerta fofo quando marcar todas? (opcional, mas fofo)
+            const checkboxes = document.querySelectorAll('.item-fofo input[type="checkbox"]');
+            function verificarTodosMarcados() {
+                const todos = Array.from(checkboxes);
+                if (todos.length === 0) return;
+                const todosCheckados = todos.every(cb => cb.checked);
+                if (todosCheckados) {
+                    // presente surpresa: mini mensagem
+                    const surpresa = document.createElement('div');
+                    surpresa.innerText = '🌸 VOCÊ É UM AMOR! MARCOU TUDINHO 🌸';
+                    surpresa.style.position = 'fixed';
+                    surpresa.style.top = '20px';
+                    surpresa.style.right = '20px';
+                    surpresa.style.backgroundColor = '#fec8d8';
+                    surpresa.style.padding = '1rem 2rem';
+                    surpresa.style.borderRadius = '50px';
+                    surpresa.style.border = '4px solid white';
+                    surpresa.style.boxShadow = '0 8px 0 #c9849b';
+                    surpresa.style.fontSize = '1.3rem';
+                    surpresa.style.fontWeight = 'bold';
+                    surpresa.style.color = '#532c38';
+                    surpresa.style.zIndex = '9999';
+                    surpresa.style.animation = 'subir 0.5s';
+                    document.body.appendChild(surpresa);
+                    setTimeout(() => {
+                        surpresa.style.opacity = '0';
+                        setTimeout(() => surpresa.remove(), 400);
+                    }, 2500);
+                }
+            }
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', verificarTodosMarcados);
+            });
+
+            // também podemos simular que o perdão já acontece ao clicar no botão, mas manteremos as duas coisas
+            // e ainda: se clicar no botão, podemos marcar aleatoriamente um checkbox? não, melhor não forçar.
+            // mas adicionamos um coraçãozinho de confete (opcional via botão)
+            function criarConfeteFofo() {
+                for (let i = 0; i < 6; i++) {
+                    const conf = document.createElement('span');
+                    conf.innerText = ['🧸','🍯','🌸','💗','🐻','✨'][Math.floor(Math.random()*6)];
+                    conf.style.position = 'fixed';
+                    conf.style.left = Math.random() * 100 + '%';
+                    conf.style.top = Math.random() * 100 + '%';
+                    conf.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    conf.style.pointerEvents = 'none';
+                    conf.style.zIndex = '99999';
+                    conf.style.animation = 'floatOut 1.5s forwards';
+                    document.body.appendChild(conf);
+                    setTimeout(() => conf.remove(), 1500);
+                }
+            }
+
+            // Adicionar keyframe para flutuar e sumir
+            const styleConf = document.createElement('style');
+            styleConf.innerText = `
+                @keyframes floatOut {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(-120px) rotate(20deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(styleConf);
+
+            // modificar o evento pra também soltar confetes
+            const originalClick = botao.onclick;
+            botao.addEventListener('click', function() {
+                criarConfeteFofo();
+            });
+        })();
+    </script>
+</body>
+</html>
